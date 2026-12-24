@@ -92,7 +92,7 @@ export class BotService implements OnModuleInit {
       this.userState[ctx.chat.id] = 'chooseModel'
       await ctx.reply(
         `Виберіть модель: \n\n${this.models.map((item, index) =>{return `${item} - ${index}\n`})}\nСкасування операції \
-- 2.`);
+- 3.`);
     });
     this.bot.command('double_choose', async(ctx)=>{
       this.userState[ctx.chat.id] = 'doubleChoose'
@@ -300,8 +300,14 @@ export class BotService implements OnModuleInit {
                 await ctx.reply('Обрано qwen/qwen3.8-27b.');
                 this.userState[ctx.chat.id] = 'enterText'
                 break;
-              case 'abort':
               case '2':
+                this.doubleModels = []
+                this.doubleModels[0] = 'openai/gpt-oss-20b';
+                await ctx.reply('Обрано openai/gpt-oss-20b.');
+                this.userState[ctx.chat.id] = 'enterText'
+                break;
+              case 'abort':
+              case '3':
                 this.userState[ctx.chat.id] = 'enterText'
                 await ctx.reply('Операцію скасовано.');
                 break;
