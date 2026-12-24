@@ -274,7 +274,7 @@ export class BotService implements OnModuleInit {
           this.metricData = await this.metrics.generateChart(data.metric)
           // console.log(149, data)
           // console.log(this.metricData.lastMessage.payload.text, 150)
-          if(data.lastMessage.payload!=null && this.metric[ctx.chat.id] != undefined){
+          if(data.lastMessage.payload!=null && this.metric[ctx.chat.id]){
             await ctx.reply(`Контекст: ${data.lastMessage.payload.text}`)
             await ctx.replyWithPhoto(this.metricData);
           }
@@ -372,10 +372,10 @@ export class BotService implements OnModuleInit {
 }
 
 export class BotFunctions{
-  private openai = new OpenAI({
-    apiKey: process.env.GROQ_API,
-    baseURL: 'https://api.groq.com/openai/v1'
-  });
+  // private openai = new OpenAI({
+  //   apiKey: process.env.GROQ_API,
+  //   baseURL: 'https://api.groq.com/openai/v1'
+  // });
   private qdrant = new QdrantClient({
     url: process.env.QDRANT!,
     apiKey: process.env.DATABASE_API_KEY!,
