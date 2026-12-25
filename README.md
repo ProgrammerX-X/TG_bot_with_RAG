@@ -17,12 +17,12 @@ Telegram-бот на NestJS для пошуку інформації у ваши
 `- QDRANT=https://your-qdrant-instance`  
 `- DATABASE_API_KEY=your_qdrant_api_key`  
 
-**Крок 3. Локальний Qdrant (за потреби):**
+**Крок 3. Локальний Qdrant (за потреби):**  
 `- bash`  
 `- docker run -p 6333:6333 -p 6334:6334`  
 `- -v $(pwd)/qdrant_storage:/qdrant/storage qdrant/qdrant`    
 
-**Крок 4. Запуск:**
+**Крок 4. Запуск:**  
 `- bash`  
 `- npm run start:dev                     # розробка`  
 `- npm run build && npm run start:prod   # продакшн`  
