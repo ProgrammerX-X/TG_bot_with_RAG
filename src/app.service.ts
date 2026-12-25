@@ -13,6 +13,7 @@ import Groq from "groq-sdk";
 import { ResponseStream } from 'openai/lib/responses/ResponseStream.mjs';
 import { throws } from 'assert';
 import { ChartJSNodeCanvas } from 'chartjs-node-canvas';
+import { inject } from '@vercel/analytics';
 
 @Injectable()
 export class BotService implements OnModuleInit {
@@ -374,6 +375,7 @@ export class BotService implements OnModuleInit {
     this.bot.launch({
       dropPendingUpdates: true,
     });
+    inject();
   }
 }
 
