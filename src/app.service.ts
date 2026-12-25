@@ -14,7 +14,7 @@ import { ResponseStream } from 'openai/lib/responses/ResponseStream.mjs';
 import { throws } from 'assert';
 import { ChartJSNodeCanvas } from 'chartjs-node-canvas';
 import { inject } from '@vercel/analytics';
-
+console.log(process.env.API_BOT, "\n", process.env.GEMINI_API,"\n", process.env.GROQ_API, "\n",  process.env.DATABASE_API_KEY, "\n", process.env.QDRANT)
 @Injectable()
 export class BotService implements OnModuleInit {
   private bot: Telegraf;
