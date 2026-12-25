@@ -4,12 +4,12 @@ Telegram-бот на NestJS для пошуку інформації у ваши
 (Retrieval-Augmented Generation) з можливістю порівняння якості
 відповідей LLM з RAG та без нього.
   
-Передумови: Node.js 18+, акаунт Groq API, Qdrant, Telegram Bot Token (@BotFather).  
+**Передумови: **Node.js 18+, акаунт Groq API, Qdrant, Telegram Bot Token (@BotFather).**  
 
 **Крок 1. Клонування та залежності:**
-```- bash  ```
-```- git clone <repo-url> && cd rag-telegram-bot  ```
-```- npm install```  
+```- bash
+- git clone <repo-url> && cd rag-telegram-bot
+- npm install```  
 **Крок 2. Файл .env:**
 ```- API_BOT=your_telegram_bot_token  ```
 ```- GROQ_API=your_groq_api_key  ```
