@@ -1,23 +1,24 @@
 # Асистент з внутрішньої документації
 ## Що за бот?
-`Telegram-бот на NestJS для пошуку інформації у ваших документах`
-`(Retrieval-Augmented Generation) з можливістю порівняння якості`
-`відповідей LLM з RAG та без нього.`
+Telegram-бот на NestJS для пошуку інформації у ваших документах
+(Retrieval-Augmented Generation) з можливістю порівняння якості
+відповідей LLM з RAG та без нього.
+  
+Передумови: Node.js 18+, акаунт Groq API, Qdrant, Telegram Bot Token (@BotFather).  
 
-`Передумови: Node.js 18+, акаунт Groq API, Qdrant, Telegram Bot Token (@BotFather).`
-**Крок 1.** `Клонування та залежності:`
-- bash
-- git clone <repo-url> && cd rag-telegram-bot
-- npm install
-**Крок 2.** Файл .env:
-- API_BOT=your_telegram_bot_token
-- GROQ_API=your_groq_api_key
-- QDRANT=https://your-qdrant-instance
-- DATABASE_API_KEY=your_qdrant_api_key
+**Крок 1. Клонування та залежності:**
+```- bash  ```
+```- git clone <repo-url> && cd rag-telegram-bot  ```
+```- npm install```  
+**Крок 2. Файл .env:**
+```- API_BOT=your_telegram_bot_token  ```
+```- GROQ_API=your_groq_api_key  ```
+```- QDRANT=https://your-qdrant-instance  ```  
+```- DATABASE_API_KEY=your_qdrant_api_key  ```
 **Крок 3.** `Локальний Qdrant (за потреби):`
-- bash
-- docker run -p 6333:6333 -p 6334:6334 \
-- -v $(pwd)/qdrant_storage:/qdrant/storage qdrant/qdrant
+```- bash  ```
+```- docker run -p 6333:6333 -p 6334:6334 \  ```
+```- -v $(pwd)/qdrant_storage:/qdrant/storage qdrant/qdrant  ```
 **Крок 4.** `Запуск:`
 - bash
 - npm run start:dev                     # розробка
