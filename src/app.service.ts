@@ -9,7 +9,7 @@ import mammonth from 'mammoth'
 import axios from 'axios'
 import { pipeline } from '@xenova/transformers';
 import { convertProcessSignalToExitCode } from 'util';
-import Groq from "groq-sdk";
+import {Groq} from "groq-sdk";
 import { ResponseStream } from 'openai/lib/responses/ResponseStream.mjs';
 import { throws } from 'assert';
 import { ChartJSNodeCanvas } from 'chartjs-node-canvas';
@@ -45,10 +45,12 @@ export class BotService implements OnModuleInit {
     'За способом доступу до коду тестування бувають...', 'Біла скринька це...', 'Приймальне (Acceptance) тестування це...', 'Системне (System) тестування це...'
   ] 
     // 
-
   async onModuleInit() {
-    if(!process.env.API_BOT) return 
-    this.bot = new Telegraf(process.env.API_BOT, { handlerTimeout: 300_000 });
+    if(process.env.API_BOT === undefined){
+      console.log("Error: BOT API undefined.")
+      return
+    }
+      this.bot = new Telegraf(process.env.API_BOT, { handlerTimeout: 300_000 });
     await this.botFuncs.menu(this.bot)
     this.bot.start((ctx) => {
       ctx.reply('Вітаю! Я бот, який знаходить інформацію як в документаціях, наданних користувачем, так і в інтернеті. За замовчуванням встановлений режим з внесенням документації. Можете почати роботу з команди /rag для завантаження документу. Приємного користування!');
@@ -378,15 +380,14 @@ export class BotService implements OnModuleInit {
     inject();
   }
 }
-
 export class BotFunctions{
   // private openai = new OpenAI({
   //   apiKey: process.env.GROQ_API,
   //   baseURL: 'https://api.groq.com/openai/v1'
   // });
   private qdrant = new QdrantClient({
-    url: process.env.QDRANT!,
-    apiKey: process.env.DATABASE_API_KEY!,
+    url: process.env.QDRANT,
+    apiKey: process.env.DATABASE_API_KEY,
   });
   private promptForExpert = '  Ти експерт з оцінки RAG-систем.\
     Тобі буде надано:\
@@ -544,6 +545,10 @@ export class BotFunctions{
   // }
   async generateGroq(model:string, prompt:string, context:string, question:string){
     try{
+      if(process.env.GROQ_API===undefined){
+        console.log('Error: GROPQ_API is undefined.')
+        return "На жаль, виникла помилка. Зверніться, будь-ласка, до розробника боту."
+      }
       const groq = new Groq({apiKey: process.env.GROQ_API});
       const response = await groq.chat.completions.create({
         // 'qwen/qwen3.8-27b'
